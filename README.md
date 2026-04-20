@@ -1,24 +1,38 @@
-# README
+Salary Management System (Rails 7 + TDD)
+----------------------------------------
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Overview
+=================
+This project is a minimal yet production-ready Salary Management System built using Ruby on Rails 7, following a strict Test-Driven Development (TDD) approach.
 
-Things you may want to cover:
+It is designed for an organization with 10,000 employees, enabling an HR Manager to manage employee data and analyze salary insights 
+efficiently.
 
-* Ruby version
+Goals
+=================
+Build a fully functional Rails application (backend + UI)
+Follow TDD (Red → Green → Refactor)
+Demonstrate clean architecture & strong engineering fundamentals
+Ensure high-quality, maintainable, and testable code
+Optimize performance for large datasets (10k+ employees)
 
-* System dependencies
 
-* Configuration
+Setup Instructions
+=======================
+1. Clone Repository
+git clone git@github.com:payaljain-tech/salary-management.git
+cd salary_app
+2. bundle install
+3. Setup Database :
+rails db:create
+rails db:migrate
+4. Seed Data (10,000 Employees)
+rails db:seed
+5. Run Server
+rails s
 
-* Database creation
+Visit: http://localhost:3000
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Running Tests:
+=======================
+bundle exec rspec

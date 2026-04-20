@@ -1,11 +1,12 @@
 class EmployeesController < ApplicationController
+  before_action :set_employee, only: [:show, :update, :destroy]
 
   def index
     render json: Employee.all
   end
 
   def show
-    render json: Employee.find(params[:id])
+    render json: @employee
   end
 
   def create
@@ -14,13 +15,12 @@ class EmployeesController < ApplicationController
   end
 
   def update
-    employee = Employee.find_by(params[:id])
-    employee.update!(employee_params)
+    @employee.update!(employee_params)
     render json: employee
   end
 
   def destroy
-    Employee.find(params[:id]).destroy
+    @employee.destroy
     head :no_content
   end
 
@@ -30,4 +30,7 @@ class EmployeesController < ApplicationController
     params.require(:employee).permit(:first_name, :last_name, :job_title, :country, :salary)
   end
 
+  def set_employee
+  	@employee = Employee.find_by(params[:id])
+  end
 end

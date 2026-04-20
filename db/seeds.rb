@@ -16,7 +16,7 @@ employees = []
   employees << {
     first_name: first_names.sample,
     last_name: last_names.sample,
-    job_title: ["Engineer", "Manager"].sample,
+    job_title: Employee::JOB_TITLES.sample,
     country: ["India", "USA"].sample,
     salary: rand(30000..150000),
     created_at: Time.now,
@@ -24,4 +24,4 @@ employees = []
   }
 end
 
-Employee.create(employees)
+Employee.creates(employees)

@@ -10,6 +10,6 @@ class SalaryInsightsService
   end
 
   def self.avg_salary_by_role(country)
-    Employee.where(country: country).group(:job_title).average(:salary)
+    Employee.by_country(country).group(:job_title).average(:salary)
   end
 end

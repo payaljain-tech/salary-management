@@ -1,2 +1,19 @@
-<h1>Dashboard#index</h1>
-<p>Find me in app/views/dashboard/index.html.erb</p>
+<h1>Salary Insights</h1>
+
+<table>
+  <tr>
+    <th>Country</th>
+    <th>Avg</th>
+    <th>Min</th>
+    <th>Max</th>
+  </tr>
+
+  <% @stats.each do |stat| %>
+    <tr>
+      <td><%= stat.country %></td>
+      <td><%= stat.avg_salary.to_f %></td>
+      <td><%= stat.min_salary %></td>
+      <td><%= stat.max_salary %></td>
+    </tr>
+  <% end %>
+</table>
